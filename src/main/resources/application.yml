@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: authflow
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/authflow}
+    username: ${DB_USER:authflow}
+    password: ${DB_PASSWORD:authflow}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  security:
+    oauth2:
+      client:
+        registration:
+          # Create OAuth apps at github.com/settings/developers and console.cloud.google.com;
+          # callback URL: {base-url}/login/oauth2/code/{github|google}
+          github:
+            client-id: ${GITHUB_CLIENT_ID:dev-github-client-id}
+            client-secret: ${GITHUB_CLIENT_SECRET:dev-github-client-secret}
+            scope: read:user,user:email
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:dev-google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:dev-google-client-secret}
+            scope: openid,profile,email
+
+authflow:
+  jwt:
+    issuer: ${JWT_ISSUER:http://localhost:8080}
+    access-token-ttl: 15m
+    refresh-token-ttl: 14d
+    # PKCS#8 PEM of an RSA private key. Leave empty in development to generate a key at
+    # start-up (tokens then stop working after a restart).
+    private-key-pem: ${JWT_PRIVATE_KEY_PEM:}
+  login:
+    max-failed-attempts: 5
+    lock-duration: 15m
+  oauth2:
+    # Front-end page that receives ?code=... after a social login. Only this URL is ever
+    # redirected to, so the login flow cannot be turned into an open redirect.
+    redirect-uri: ${OAUTH2_REDIRECT_URI:http://localhost:3000/oauth/callback}
+    code-ttl: 60s
+  bootstrap-admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
