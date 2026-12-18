@@ -37,7 +37,7 @@ create table refresh_tokens (
     id          uuid         primary key,
     user_id     uuid         not null references users (id) on delete cascade,
     family_id   uuid         not null,
-    token_hash  char(64)     not null,
+    token_hash  varchar(64)  not null,
     issued_at   timestamptz  not null,
     expires_at  timestamptz  not null,
     revoked_at  timestamptz,
@@ -49,7 +49,7 @@ create index idx_refresh_tokens_user   on refresh_tokens (user_id)   where revok
 
 -- One-time codes handed to the front end after a social login, exchanged for tokens.
 create table login_codes (
-    code_hash  char(64)    primary key,
+    code_hash  varchar(64) primary key,
     user_id    uuid        not null references users (id) on delete cascade,
     expires_at timestamptz not null,
     used_at    timestamptz

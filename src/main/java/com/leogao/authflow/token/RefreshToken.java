@@ -22,7 +22,7 @@ public class RefreshToken {
     @Column(name = "family_id", nullable = false)
     private UUID familyId;
 
-    @Column(name = "token_hash", nullable = false, columnDefinition = "char(64)")
+    @Column(name = "token_hash", nullable = false)
     private String tokenHash;
 
     @Column(name = "issued_at", nullable = false)

@@ -13,7 +13,7 @@ import java.util.UUID;
 public class LoginCode {
 
     @Id
-    @Column(name = "code_hash", columnDefinition = "char(64)")
+    @Column(name = "code_hash")
     private String codeHash;
 
     @Column(name = "user_id", nullable = false)
